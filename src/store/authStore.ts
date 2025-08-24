@@ -41,7 +41,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
               id: user.id,
               email: user.email!,
               full_name: user.user_metadata?.full_name || 'User',
-              avatar_url: null,
+              avatar_url: undefined,
               role: user.user_metadata?.role || 'learner',
               created_at: user.created_at,
               subscription_tier: 'free'

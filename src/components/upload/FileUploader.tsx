@@ -26,17 +26,22 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
   }>>([]);
 
   const getAcceptedTypes = () => {
-    switch (accept) {
-      case 'image':
-        return { 'image/*': ['.png', '.jpg', '.jpeg', '.gif', '.webp'] };
-      case 'video':
-        return { 'video/*': ['.mp4', '.mov', '.avi', '.mkv'] };
-      default:
-        return {
-          'image/*': ['.png', '.jpg', '.jpeg', '.gif', '.webp'],
-          'video/*': ['.mp4', '.mov', '.avi', '.mkv']
-        };
+    if (accept === 'image') {
+      return {
+        'image/*': ['.png', '.jpg', '.jpeg', '.gif', '.webp'],
+        'video/*': []
+      };
     }
+    if (accept === 'video') {
+      return {
+        'image/*': [],
+        'video/*': ['.mp4', '.mov', '.avi', '.mkv']
+      };
+    }
+    return {
+      'image/*': ['.png', '.jpg', '.jpeg', '.gif', '.webp'],
+      'video/*': ['.mp4', '.mov', '.avi', '.mkv']
+    };
   };
 
   const onDrop = useCallback(async (acceptedFiles: File[]) => {
@@ -112,10 +117,8 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
 
   return (
     <div className={className}>
-      <motion.div
+      <div
         {...getRootProps()}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
         className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors ${
           isDragActive
             ? 'border-purple-500 bg-purple-50'
@@ -125,15 +128,19 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
         <input {...getInputProps()} />
         
         <div className="flex flex-col items-center space-y-4">
-          <div className={`p-3 rounded-full ${
-            isDragActive ? 'bg-purple-100 text-purple-600' : 'bg-gray-100 text-gray-600'
-          }`}>
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className={`p-3 rounded-full ${
+              isDragActive ? 'bg-purple-100 text-purple-600' : 'bg-gray-100 text-gray-600'
+            }`}
+          >
             {uploading ? (
               <Loader2 className="w-8 h-8 animate-spin" />
             ) : (
               getIcon()
             )}
-          </div>
+          </motion.div>
           
           <div>
             <p className="text-lg font-medium text-gray-900">
@@ -144,7 +151,7 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
             </p>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Uploaded Files */}
       {uploadedFiles.length > 0 && (

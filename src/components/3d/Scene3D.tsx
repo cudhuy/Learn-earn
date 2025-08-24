@@ -165,7 +165,11 @@ export const Scene3D: React.FC<{ className?: string }> = ({ className }) => {
         
         <EffectComposer>
           <Bloom intensity={0.5} luminanceThreshold={0.9} />
-          <ChromaticAberration offset={[0.001, 0.001]} />
+          <ChromaticAberration
+            offset={new THREE.Vector2(0.001, 0.001)}
+            radialModulation={false}
+            modulationOffset={0.5}       
+          />
         </EffectComposer>
       </Canvas>
     </div>

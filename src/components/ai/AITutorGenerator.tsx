@@ -45,7 +45,7 @@ export const AITutorGenerator: React.FC<AITutorGeneratorProps> = ({
         onVideoGenerated(result.videoUrl);
         toast.success('AI video tutor generated successfully!');
       } else {
-        toast.error(result.error || 'Failed to generate video');
+        toast.error('Failed to generate video');
       }
     } catch (error) {
       toast.error('Error generating AI video tutor');
@@ -72,7 +72,7 @@ export const AITutorGenerator: React.FC<AITutorGeneratorProps> = ({
         onAudioGenerated(result.audioUrl);
         toast.success('AI voice tutor generated successfully!');
       } else {
-        toast.error(result.error || 'Failed to generate audio');
+        toast.error('Failed to generate audio');
       }
     } catch (error) {
       toast.error('Error generating AI voice tutor');

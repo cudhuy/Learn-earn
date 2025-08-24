@@ -80,15 +80,15 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
           .eq('id', user.id);
 
         // Record subscription in database
-        await supabase
-          .from('subscriptions')
-          .insert({
-            user_id: user.id,
-            tier: 'premium',
-            status: 'active',
-            revenue_cat_id: `rc_${Date.now()}`,
-            expires_at: result.subscription.expiresAt
-          });
+        await supabase.from('subscriptions').insert({
+					user_id: user.id,
+					tier: 'premium',
+					status: 'active',
+					revenue_cat_id: `rc_${Date.now()}`,
+					expires_at:
+						result.subscription?.expiresAt ??
+						new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+				});
 
         // Update auth store
         setUser({
