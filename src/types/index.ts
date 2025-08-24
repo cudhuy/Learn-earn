@@ -25,6 +25,9 @@ export interface Course {
   estimated_duration: number; // in minutes
   enrollment_count: number;
   rating: number;
+  ai_tutor_enabled?: boolean; // Tavus AI tutor
+  voice_tutor_enabled?: boolean; // ElevenLabs voice tutor
+  custom_domain?: string; // for enterprise users
 }
 
 export interface Lesson {
@@ -37,6 +40,7 @@ export interface Lesson {
   order_index: number;
   duration: number; // in minutes
   created_at: string;
+  voice_tutor_url?: string; // ElevenLabs generated audio
 }
 
 export interface Enrollment {
@@ -47,6 +51,7 @@ export interface Enrollment {
   completed_lessons: string[];
   created_at: string;
   completed_at?: string;
+  course?: Course;
 }
 
 export interface Certificate {

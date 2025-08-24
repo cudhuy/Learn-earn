@@ -480,11 +480,13 @@ export const DashboardPage: React.FC = () => {
 													</div>
 													<div>
 														<h3 className='font-semibold text-gray-900'>
-															{enrollment.course.title}
+															{enrollment.course?.title ?? 'Untitled Course'}
 														</h3>
 														<div className='flex items-center space-x-4 text-sm text-gray-600 mt-1'>
 															<span>
-																by {enrollment.course.creator?.full_name}
+																by{' '}
+																{enrollment.course?.creator?.full_name ??
+																	'Unknown'}
 															</span>
 															<span>{enrollment.progress}% complete</span>
 														</div>
